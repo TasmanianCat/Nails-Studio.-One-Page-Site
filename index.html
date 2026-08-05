@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Beauty Nails - Ваши идеальные ногти начинаются здесь</title>
+
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'lustrous-red': '#C41E24',
+              charcoal: '#1A1A1A',
+              'soft-ivory': '#FDF8F5',
+              'copper-accent': '#B87333',
+              'on-primary': '#ffffff',
+              'on-surface-variant': '#5b403d',
+              'surface-container-low': '#f6f3f2',
+              'surface-container-highest': '#e5e2e1',
+              'surface-container-lowest': '#ffffff',
+              primary: '#9e0012',
+            },
+            borderRadius: {
+              DEFAULT: '0.25rem',
+              lg: '0.5rem',
+              xl: '0.75rem',
+              full: '9999px',
+            },
+            spacing: {
+              'section-desktop': '8rem',
+              'margin-desktop': '4rem',
+              'section-mobile': '3rem',
+              'margin-mobile': '1rem',
+            },
+            fontFamily: {
+              headline: ['Montserrat', 'sans-serif'],
+              body: ['Inter', 'sans-serif'],
+            },
+            fontSize: {
+              'headline-xl': ['72px', { lineHeight: '1.1', fontWeight: '700' }],
+              'headline-lg': ['36px', { lineHeight: '1.2', fontWeight: '600' }],
+              'headline-md': ['24px', { lineHeight: '1.2', fontWeight: '600' }],
+              'body-lg': ['18px', { lineHeight: '1.6', fontWeight: '400' }],
+              'body-md': ['16px', { lineHeight: '1.6', fontWeight: '400' }],
+              'label-caps': [
+                '12px',
+                {
+                  lineHeight: '1.0',
+                  letterSpacing: '0.1em',
+                  fontWeight: '600',
+                },
+              ],
+            },
+            screens: {
+              tablet: '992px',
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Google Fonts Import */
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;700&display=swap');
+
+      /* Base Styles */
+      body {
+        background-color: #fdf8f5;
+        color: #1a1a1a;
+      }
+
+      /* Smooth Scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Fade-in Animation */
+      .fade-in-section {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease-out,
+          transform 0.7s ease-out;
+        will-change: opacity, transform;
+      }
+
+      .fade-in-section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Glassmorphism for Nav */
+      .glass-nav {
+        background: rgba(26, 26, 26, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      /* Scrollbar Styling */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #fdf8f5;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #c41e24;
+        border-radius: 4px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #9e0012;
+      }
+
+      /* Hide mobile menu toggle on tablet+ */
+      @media (min-width: 992px) {
+        .mobile-toggle {
+          display: none !important;
+        }
+        .desktop-nav {
+          display: flex !important;
+        }
+        .desktop-cta {
+          display: inline-flex !important;
+        }
+      }
+
+      /* Show mobile menu toggle on smaller screens */
+      @media (max-width: 991px) {
+        .mobile-toggle {
+          display: flex !important;
+        }
+        .desktop-nav {
+          display: none !important;
+        }
+        .desktop-cta {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="font-body text-body-md antialiased flex flex-col min-h-screen">
+    <!-- ========== TOP NAVIGATION ========== -->
+    <header
+      class="fixed top-0 w-full z-50 glass-nav border-b border-white/5 px-margin-mobile md:px-margin-desktop"
+      id="main-nav"
+    >
+      <div
+        class="flex justify-between items-center h-16 md:h-20 max-w-7xl mx-auto"
+      >
+        <!-- Brand Logo -->
+        <a
+          class="text-xl md:text-2xl font-headline font-bold text-soft-ivory hover:text-copper-accent transition-colors duration-300"
+          href="#"
+        >
+          Beauty Nails
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav hidden items-center gap-6 lg:gap-8">
+          <a
+            class="text-soft-ivory text-sm md:text-base font-medium hover:text-copper-accent transition-colors duration-300"
+            href="#about"
+            >О нас</a
+          >
+          <a
+            class="text-soft-ivory text-sm md:text-base font-medium hover:text-copper-accent transition-colors duration-300"
+            href="#services"
+            >Услуги</a
+          >
+          <a
+            class="text-soft-ivory text-sm md:text-base font-medium hover:text-copper-accent transition-colors duration-300"
+            href="#portfolio"
+            >Портфолио</a
+          >
+          <a
+            class="text-soft-ivory text-sm md:text-base font-medium hover:text-copper-accent transition-colors duration-300"
+            href="#prices"
+            >Цены</a
+          >
+          <a
+            class="text-soft-ivory text-sm md:text-base font-medium hover:text-copper-accent transition-colors duration-300"
+            href="#contacts"
+            >Контакты</a
+          >
+        </nav>
+
+        <!-- Desktop CTA -->
+        <a
+          class="desktop-cta hidden bg-lustrous-red text-on-primary font-label-caps text-label-caps px-6 py-3 hover:bg-primary transition-all duration-300 hover:scale-105 shadow-lg rounded-lg"
+          href="#contacts"
+        >
+          Записаться
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          aria-label="Menu"
+          class="mobile-toggle hidden text-soft-ivory py-2 items-center justify-center hover:text-copper-accent transition-colors"
+          id="mobile-menu-btn"
+        >
+          <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========== MOBILE MENU (Full Screen) ========== -->
+    <div
+      class="fixed inset-0 w-full min-h-screen bg-charcoal z-[60] hidden flex-col items-center justify-center px-6 py-16"
+      id="mobile-menu"
+    >
+      <!-- Close Button -->
+      <button
+        aria-label="Close Menu"
+        class="absolute top-1 right-2 tablet:top-6 tablet:right-6 text-soft-ivory p-2 hover:text-copper-accent transition-colors z-[70]"
+        id="close-mobile-menu"
+      >
+        <span class="material-symbols-outlined text-3xl tablet:text-4xl"
+          >close</span
+        >
+      </button>
+
+      <!-- Logo in Mobile Menu -->
+      <div
+        class="absolute top-4 left-4 tablet:top-6 tablet:left-6 text-soft-ivory text-xl tablet:text-2xl font-headline font-bold"
+      >
+        Beauty Nails
+      </div>
+
+      <!-- Mobile Navigation Links -->
+      <nav
+        class="flex flex-col items-stretch gap-3 tablet:gap-4 mx-auto py-6 tablet:py-8"
+      >
+        <a
+          class="mobile-nav-link text-lg tablet:text-xl font-headline font-semibold text-soft-ivory hover:text-copper-accent transition-colors duration-300 border-b border-white/10 pb-4 text-center block"
+          href="#about"
+        >
+          О нас
+        </a>
+        <a
+          class="mobile-nav-link text-lg tablet:text-xl font-headline font-semibold text-soft-ivory hover:text-copper-accent transition-colors duration-300 border-b border-white/10 pb-4 text-center block"
+          href="#services"
+        >
+          Услуги
+        </a>
+        <a
+          class="mobile-nav-link text-lg tablet:text-xl font-headline font-semibold text-soft-ivory hover:text-copper-accent transition-colors duration-300 border-b border-white/10 pb-4 text-center block"
+          href="#portfolio"
+        >
+          Портфолио
+        </a>
+        <a
+          class="mobile-nav-link text-lg tablet:text-xl font-headline font-semibold text-soft-ivory hover:text-copper-accent transition-colors duration-300 border-b border-white/10 pb-4 text-center block"
+          href="#prices"
+        >
+          Цены
+        </a>
+        <a
+          class="mobile-nav-link text-lg tablet:text-xl font-headline font-semibold text-soft-ivory hover:text-copper-accent transition-colors duration-300 border-b border-white/10 pb-4 text-center block"
+          href="#contacts"
+        >
+          Контакты
+        </a>
+
+        <!-- Mobile CTA Button -->
+        <a
+          class="mobile-nav-link bg-lustrous-red text-on-primary font-label-caps text-label-caps px-8 py-4 mt-3 hover:bg-primary transition-all duration-300 hover:scale-105 shadow-xl rounded-lg uppercase tracking-widest text-center block"
+          href="#contacts"
+        >
+          Записаться
+        </a>
+      </nav>
+    </div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="flex-grow">
+      <!-- ===== HERO SECTION ===== -->
+      <section
+        class="relative min-h-screen flex items-center justify-center pt-16 px-margin-mobile md:px-margin-desktop scroll-mt-20 md:scroll-mt-24"
+        id="hero"
+      >
+        <div
+          class="absolute inset-0 w-full h-full z-0"
+          style="
+            background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDuy-CzWwLmrfcwpaC0MVgx7xLzREpUOEkhE4KVFD-bEaxBCHCotH572Uam2o0tXQa2Vb1FT73uCa5HwHydQs40rYATan9FZ_B8isKlnmT8Ic2_AcXPKmpSts2fVzx7AhXOp2KQ3E34nf0D-8GPsRkSJtV1wM9yEQR-lxRoOs5KnPveEjcXoSqHsZhal4T6-WLphS5C1UCx9yJFiLonvJkMchQIJEDauHp91vT84WY3Axcij8uwctOF');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+          "
+        ></div>
+        <div class="absolute inset-0 bg-charcoal/40 z-10"></div>
+
+        <div
+          class="relative z-20 text-center max-w-4xl mx-auto flex flex-col items-center gap-6 md:gap-8 fade-in-section is-visible"
+        >
+          <h1
+            class="text-3xl md:text-5xl lg:text-7xl font-headline font-bold text-soft-ivory drop-shadow-lg leading-tight hyphens-auto"
+          >
+            Ваши идеальные ногти начинаются здесь
+          </h1>
+          <p
+            class="text-base md:text-lg lg:text-xl font-body text-soft-ivory/90 max-w-2xl drop-shadow-sm leading-relaxed px-4"
+          >
+            Погрузитесь в атмосферу роскоши и профессионализма. Мы создаём
+            безупречный маникюр в студии премиум-класса.
+          </p>
+          <a
+            class="bg-lustrous-red text-on-primary font-label-caps text-label-caps px-8 py-4 hover:bg-primary transition-all duration-300 hover:scale-105 shadow-xl mt-2 inline-block rounded-lg"
+            href="#contacts"
+          >
+            Записаться на сеанс
+          </a>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT SECTION ===== -->
+      <section
+        class="py-section-mobile md:py-section-desktop px-margin-mobile md:px-margin-desktop bg-soft-ivory scroll-mt-20 md:scroll-mt-24"
+        id="about"
+      >
+        <div
+          class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center fade-in-section"
+        >
+          <div
+            class="rounded-xl overflow-hidden shadow-lg border border-copper-accent/20 aspect-[4/5] relative order-1 md:order-1"
+          >
+            <img
+              class="w-full h-full object-cover absolute inset-0"
+              alt="Профессиональный мастер ногтевого сервиса за работой"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC627Zm06jWaKEiJX428dMGHM6UFMWVOF4ecUzBCK74El8f1BOh0Zt0I0WmXGjsln62pLKHh-5gOWflPLdk0yx8UhhFrDUSJOcuG0zLE429O72nBx0wQLTH7jhGd_qgZ3rLTLEJqeMfRyPfns-H6GSpi21XWgAZak6LO3-NefjcDSZ9SVgEQQZM_i_Up8rk5Pa0GBkaSCq74yKzcx5Ork2s4CesgURWdqoJtLy5W6tpUOn_UypE2EaM"
+            />
+          </div>
+          <div class="flex flex-col gap-5 md:gap-6 order-2 md:order-2">
+            <span
+              class="text-copper-accent font-label-caps text-label-caps uppercase tracking-widest"
+              >О нас</span
+            >
+            <h2
+              class="text-2xl md:text-4xl font-headline font-bold text-charcoal"
+            >
+              Искусство, качество и абсолютная безопасность
+            </h2>
+            <p
+              class="text-base md:text-lg font-body text-on-surface-variant leading-relaxed"
+            >
+              Beauty Nails — это больше, чем просто маникюрный салон. Это место,
+              где забота о ваших руках возведена в абсолют. Наши мастера —
+              эксперты с многолетним опытом, постоянно совершенствующие свои
+              навыки.
+            </p>
+            <p
+              class="text-base md:text-lg font-body text-on-surface-variant leading-relaxed"
+            >
+              Мы уделяем особое внимание стерильности и используем только
+              премиальные материалы. Каждая деталь нашего сервиса продумана так,
+              чтобы вы могли расслабиться и насладиться процессом, будучи
+              уверенными в безупречном результате.
+            </p>
+            <div class="flex flex-wrap gap-4 mt-2">
+              <div class="flex items-center gap-2">
+                <span
+                  class="material-symbols-outlined text-copper-accent"
+                  style="font-variation-settings: 'FILL' 1"
+                  >verified</span
+                >
+                <span class="font-label-caps text-label-caps text-charcoal"
+                  >Премиум материалы</span
+                >
+              </div>
+              <div class="flex items-center gap-2">
+                <span
+                  class="material-symbols-outlined text-copper-accent"
+                  style="font-variation-settings: 'FILL' 1"
+                  >health_and_safety</span
+                >
+                <span class="font-label-caps text-label-caps text-charcoal"
+                  >100% Стерильность</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SERVICES SECTION ===== -->
+      <section
+        class="py-section-mobile md:py-section-desktop px-margin-mobile md:px-margin-desktop bg-surface-container-low scroll-mt-20 md:scroll-mt-24"
+        id="services"
+      >
+        <div
+          class="max-w-7xl mx-auto flex flex-col items-center gap-10 md:gap-12 fade-in-section"
+        >
+          <div class="text-center max-w-2xl">
+            <span
+              class="text-copper-accent font-label-caps text-label-caps uppercase tracking-widest"
+              >Наши услуги</span
+            >
+            <h2
+              class="text-2xl md:text-4xl font-headline font-bold text-charcoal mt-3 md:mt-4"
+            >
+              Премиальный уход для ваших рук
+            </h2>
+          </div>
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 w-full"
+          >
+            <!-- Service Cards -->
+            <div
+              class="bg-surface-container-lowest rounded-xl p-6 md:p-8 border border-copper-accent/20 hover:border-copper-accent/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col gap-3 md:gap-4"
+            >
+              <div
+                class="w-12 h-12 rounded-full bg-soft-ivory flex items-center justify-center text-lustrous-red"
+              >
+                <span class="material-symbols-outlined">spa</span>
+              </div>
+              <h3
+                class="text-xl md:text-2xl font-headline font-bold text-charcoal"
+              >
+                Классический маникюр
+              </h3>
+              <p
+                class="text-base md:text-lg font-body text-on-surface-variant flex-grow"
+              >
+                Традиционный уход за кутикулой и формой ногтей с использованием
+                питательных масел.
+              </p>
+            </div>
+            <div
+              class="bg-surface-container-lowest rounded-xl p-6 md:p-8 border border-copper-accent/20 hover:border-copper-accent/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col gap-3 md:gap-4"
+            >
+              <div
+                class="w-12 h-12 rounded-full bg-soft-ivory flex items-center justify-center text-lustrous-red"
+              >
+                <span class="material-symbols-outlined">brush</span>
+              </div>
+              <h3
+                class="text-xl md:text-2xl font-headline font-bold text-charcoal"
+              >
+                Гель-лак покрытие
+              </h3>
+              <p
+                class="text-base md:text-lg font-body text-on-surface-variant flex-grow"
+              >
+                Стойкое глянцевое или матовое покрытие, сохраняющее идеальный
+                вид до 3-х недель.
+              </p>
+            </div>
+            <div
+              class="bg-surface-container-lowest rounded-xl p-6 md:p-8 border border-copper-accent/20 hover:border-copper-accent/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col gap-3 md:gap-4"
+            >
+              <div
+                class="w-12 h-12 rounded-full bg-soft-ivory flex items-center justify-center text-lustrous-red"
+              >
+                <span class="material-symbols-outlined">extension</span>
+              </div>
+              <h3
+                class="text-xl md:text-2xl font-headline font-bold text-charcoal"
+              >
+                Акриловое наращивание
+              </h3>
+              <p
+                class="text-base md:text-lg font-body text-on-surface-variant flex-grow"
+              >
+                Моделирование идеальной формы и длины ногтей с помощью прочного
+                акрила.
+              </p>
+            </div>
+            <div
+              class="bg-surface-container-lowest rounded-xl p-6 md:p-8 border border-copper-accent/20 hover:border-copper-accent/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col gap-3 md:gap-4"
+            >
+              <div
+                class="w-12 h-12 rounded-full bg-soft-ivory flex items-center justify-center text-lustrous-red"
+              >
+                <span class="material-symbols-outlined">grain</span>
+              </div>
+              <h3
+                class="text-xl md:text-2xl font-headline font-bold text-charcoal"
+              >
+                Dip-пудра
+              </h3>
+              <p
+                class="text-base md:text-lg font-body text-on-surface-variant flex-grow"
+              >
+                Инновационная система покрытия без УФ-лампы. Укрепляет ногти и
+                держится долго.
+              </p>
+            </div>
+            <div
+              class="bg-surface-container-lowest rounded-xl p-6 md:p-8 border border-copper-accent/20 hover:border-copper-accent/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col gap-3 md:gap-4"
+            >
+              <div
+                class="w-12 h-12 rounded-full bg-soft-ivory flex items-center justify-center text-lustrous-red"
+              >
+                <span class="material-symbols-outlined">palette</span>
+              </div>
+              <h3
+                class="text-xl md:text-2xl font-headline font-bold text-charcoal"
+              >
+                Авторский дизайн
+              </h3>
+              <p
+                class="text-base md:text-lg font-body text-on-surface-variant flex-grow"
+              >
+                Уникальная ручная роспись, стемпинг, инкрустация стразами и
+                сложные геометрические узоры.
+              </p>
+            </div>
+            <div
+              class="bg-surface-container-lowest rounded-xl p-6 md:p-8 border border-copper-accent/20 hover:border-copper-accent/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col gap-3 md:gap-4"
+            >
+              <div
+                class="w-12 h-12 rounded-full bg-soft-ivory flex items-center justify-center text-lustrous-red"
+              >
+                <span class="material-symbols-outlined">self_improvement</span>
+              </div>
+              <h3
+                class="text-xl md:text-2xl font-headline font-bold text-charcoal"
+              >
+                SPA Маникюр
+              </h3>
+              <p
+                class="text-base md:text-lg font-body text-on-surface-variant flex-grow"
+              >
+                Комплексный уход с пилингом, парафинотерапией и расслабляющим
+                массажем рук.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PORTFOLIO SECTION ===== -->
+      <section
+        class="py-section-mobile md:py-section-desktop px-margin-mobile md:px-margin-desktop bg-soft-ivory scroll-mt-20 md:scroll-mt-24"
+        id="portfolio"
+      >
+        <div
+          class="max-w-7xl mx-auto flex flex-col items-center gap-10 md:gap-12 fade-in-section"
+        >
+          <div class="text-center max-w-2xl">
+            <span
+              class="text-copper-accent font-label-caps text-label-caps uppercase tracking-widest"
+              >Портфолио</span
+            >
+            <h2
+              class="text-2xl md:text-4xl font-headline font-bold text-charcoal mt-3 md:mt-4"
+            >
+              Наши работы — реальные клиенты, реальная красота
+            </h2>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 w-full">
+            <div class="rounded-md overflow-hidden aspect-square">
+              <img
+                alt="Elegant minimalist nail art with gold leaf"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP6ETf-uRONGSFYXDQxGm9y7W91rT67hKDfTyBYLRKKUerDrDGW7LNSxE3knMKgMna5NX5PriBQdLHsxgs3EfPxSbqhCcuKNqFlganLx82U_4roZu8uq9LR9TO2_e6rxpSUkON1jcQx6YZ0Vu2xjp_qCRsyoUQf5mDYTHtAQ4jE48yuketCZohVQiOZjl5Wp23aTD7YWJ3puV0aYfFQM_i7ku7jl9yPFmwvBtOEUlkB7j6uBgZnskX"
+              />
+            </div>
+            <div class="rounded-md overflow-hidden aspect-square">
+              <img
+                alt="Vibrant emerald green luxury nail design"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB42D8Rko0hIudWZC98luY2cecpZ-Pltg-9YxqNYD4QadEgVWJ0jZEjV3kxYOXz6B1iRH2h5uL2C8g_zaYvRhu6AG4lL3tJHvi-pbWkM9el3tduq2DQ1Mc6BoHlDoqv-zSyxTpDJXf7mLq51yX0CWwCb5I0yqiAYtL0pAAQJtc2uEX7F85wdGdLobk4KrL9FCLJvpO2YameJtJcyJBwSNU2f6-Xxg4j6nMaMUZ-oVeLtLmvkAvDhgAZ"
+              />
+            </div>
+            <div class="rounded-md overflow-hidden aspect-square">
+              <img
+                alt="Sophisticated matte navy blue nails with silver line art"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk98BsbZnXJJ4FuyC6EabaKcO-5RBAGpTIKqFMrg3BK0tJI_OHB2SANjsJULgpiJuAopHVzBkWOEGRcLf-umWVSu7T658YeCMddWV9jio2jYMQhA5U-SicOcywcSFbo6L2p7SHtBzp2YfZhkefmMuzk66QRoQ1pT17ZUGU9PlaS4IUsK4GxKaEAwKS3J0CyoX1aCzlzfoSVFdqrhOjoSJlw8K1wG-rLpBgyXhP1p6R77KIhyxYgaH7"
+              />
+            </div>
+            <div class="rounded-md overflow-hidden aspect-square">
+              <img
+                alt="Classic French manicure with rose gold tips"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaBHZRtDw5LeMo4QVBuI4qHhVrQIYu3HCRlQCf-mg36pkQSPBjTzx7vwDigtVS-0ZQ4UyQYwZIGxLJbdiVokvLBZ8_gIppB80WE7pTZJHcZitBT8dKqndvb6ya6L7orEiq0rEZtfhSTRQBhAiadLQHgxW1UTin4KgwuWHnTm2Ehk6NXhCOErxUjxwfb9j8dxXklHe_XUiOmO1jNmC7K6EpEj7u9ApeXuka6Ae1igQA1QC2HPxzGw0S"
+              />
+            </div>
+            <div class="rounded-md overflow-hidden aspect-square">
+              <img
+                alt="Artistic lavender and white marble effect nails"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwDkX1T1Y60hBRcorTMoeagf69OCbcnvilnfCCOeS4HtlvnFaykwNR7w-gSHDYg6Qmk7xLbqXEU_sSGFlgVruj8iNqJphCUcR0v4TK2y2FVGsij794ZeOuICWaeT81OnAi9znXYeLw3LaRCw4pkFKRX9-3gTGsinTk1z4BrnI_DDDEzlW_Un1dzDBjXRT7KPrA4SjyJAzlcVLTxt-T0rgjyQ9jhDqZy0cs1wV6acO3jO6wmyigpVoL"
+              />
+            </div>
+            <div class="rounded-md overflow-hidden aspect-square">
+              <img
+                alt="Bold ruby red glossy nails"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbpcqUVpInrm4CQNAk5q3u7-U9lnBMSL_qai2WT_qo-9NGzvTI1BoDJhRrCAL_XJlalRfs6MDRbmDjtVfZ4nYnKAArIXydpMGvki680uReqjyOq2PtraTl66yZ8rlHdn3YmGIYobW1pkUocZJpDYStJ9i163adkyFYn7VGEoKt3upqCKCeD8tUewShjUDSUbQnAD0gOQS-uJXi6nQtNWYG8hL-UkZi1Yj2QK1qRGOu1FudpF6Hf8Pe"
+              />
+            </div>
+            <div class="rounded-md overflow-hidden aspect-square">
+              <img
+                alt="Nude ombre nails with pearl finish"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDatTOFxFBVpDW0f5ID3dty2UQgABF2BxzVzMAUYFsFhih-KfVQT6okKBbLcNByZhfhoXLGhHprREpsXGoQBxE4YYUQppwuYCREgH_zYWP31fG7P3SV2iyGkmtrkMEI3B2r9vcl5fOahpfoHwwWfh_rmOXxxZdLZstiS5Bo3h_Ggkz2LOA0RLVH0xG6WrSbZKfY18i6AEn6t1rUMn0y-z6yjQwKRz-6P5zQRUiVcRe6t6J7lXL13jZn"
+              />
+            </div>
+            <div class="rounded-md overflow-hidden aspect-square">
+              <img
+                alt="Trendy glazed donut chrome finish nails"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD20jjQKxSe0yP4BnVLOgkS3r2BreN9Isjbpqqbn4xckQ3WCFcv5iMiMFFufL5QgnvdGSUvfx43b-wqgRbp5GV64aAkz7iNm9jciSgkwcGoRO1atygnzaxfUpNmIvb9hlb6M-py9le3S7RUPZrTODhs-_W-KSrF0XWqg_wxejImfrGEViahhTEDj_8d2YM6AW-NrpiWG7T_UYZQPBffvmm4NH-dgSwpdEIrO1kn_3tAslqPSTjElK9a"
+              />
+            </div>
+            <div class="rounded-md overflow-hidden aspect-square">
+              <img
+                alt="Detailed hand-painted floral daisy nail art"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH3BAplaXnoK_kmNk9GlaJfau7tfc_6Bw_quN80fC_00Pqb4CYlQO3r8yVxmcbiSJ9sU59TeMx4TynhMbaY-YPzalixvZSOU32BlWRPCFtAxFX721FoPuEzu3htaKeYxPtw6_omG9GhyqD7RNRjfdEjL1R8oGUVFpbcC-wMhaUOjf-HBc0ctqSiKuPTCBvT2LQWTwPURVu3iO6uxiHlXFntrTcCjhgsiQe0GLVuk-5mWzigCouN_Hq"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PRICES SECTION ===== -->
+      <section
+        class="py-section-mobile md:py-section-desktop px-margin-mobile md:px-margin-desktop bg-surface-container-low scroll-mt-20 md:scroll-mt-24"
+        id="prices"
+      >
+        <div
+          class="max-w-7xl mx-auto flex flex-col items-center gap-10 md:gap-12 fade-in-section"
+        >
+          <div class="text-center max-w-2xl">
+            <span
+              class="text-copper-accent font-label-caps text-label-caps uppercase tracking-widest"
+              >Услуги и Цены</span
+            >
+            <h2
+              class="text-2xl md:text-4xl font-headline font-bold text-charcoal mt-3 md:mt-4"
+            >
+              Прайс-лист — прозрачность и честные цены
+            </h2>
+          </div>
+          <div class="w-full flex flex-col border-t border-copper-accent/20">
+            <div
+              class="flex justify-between items-center py-4 md:py-5 border-b border-copper-accent/20 hover:bg-surface-container-highest transition-colors px-4 rounded-lg gap-4"
+            >
+              <span
+                class="text-base md:text-lg font-body text-charcoal font-medium"
+                >Классический маникюр</span
+              >
+              <span
+                class="text-base md:text-lg font-headline text-lustrous-red font-bold whitespace-nowrap"
+                >2500 ₽</span
+              >
+            </div>
+            <div
+              class="flex justify-between items-center py-4 md:py-5 border-b border-copper-accent/20 hover:bg-surface-container-highest transition-colors px-4 rounded-lg gap-4"
+            >
+              <span
+                class="text-base md:text-lg font-body text-charcoal font-medium"
+                >Классический педикюр</span
+              >
+              <span
+                class="text-base md:text-lg font-headline text-lustrous-red font-bold whitespace-nowrap"
+                >3500 ₽</span
+              >
+            </div>
+            <div
+              class="flex justify-between items-center py-4 md:py-5 border-b border-copper-accent/20 hover:bg-surface-container-highest transition-colors px-4 rounded-lg gap-4"
+            >
+              <span
+                class="text-base md:text-lg font-body text-charcoal font-medium"
+                >Маникюр с гель-лаком</span
+              >
+              <span
+                class="text-base md:text-lg font-headline text-lustrous-red font-bold whitespace-nowrap"
+                >4000 ₽</span
+              >
+            </div>
+            <div
+              class="flex justify-between items-center py-4 md:py-5 border-b border-copper-accent/20 hover:bg-surface-container-highest transition-colors px-4 rounded-lg gap-4"
+            >
+              <span
+                class="text-base md:text-lg font-body text-charcoal font-medium"
+                >Наращивание акрилом (полный комплект)</span
+              >
+              <span
+                class="text-base md:text-lg font-headline text-lustrous-red font-bold whitespace-nowrap"
+                >5500 ₽</span
+              >
+            </div>
+            <div
+              class="flex justify-between items-center py-4 md:py-5 border-b border-copper-accent/20 hover:bg-surface-container-highest transition-colors px-4 rounded-lg gap-4"
+            >
+              <span
+                class="text-base md:text-lg font-body text-charcoal font-medium"
+                >Дип-пудра (наращивание в пудре)</span
+              >
+              <span
+                class="text-base md:text-lg font-headline text-lustrous-red font-bold whitespace-nowrap"
+                >4800 ₽</span
+              >
+            </div>
+            <div
+              class="flex justify-between items-center py-4 md:py-5 border-b border-copper-accent/20 hover:bg-surface-container-highest transition-colors px-4 rounded-lg gap-4"
+            >
+              <span
+                class="text-base md:text-lg font-body text-charcoal font-medium"
+                >Авторский нейл-арт (за 1 ноготь)</span
+              >
+              <span
+                class="text-base md:text-lg font-headline text-lustrous-red font-bold whitespace-nowrap"
+                >от 500 ₽</span
+              >
+            </div>
+            <div
+              class="flex justify-between items-center py-4 md:py-5 border-b border-copper-accent/20 hover:bg-surface-container-highest transition-colors px-4 rounded-lg gap-4"
+            >
+              <span
+                class="text-base md:text-lg font-body text-charcoal font-medium"
+                >СПА-маникюр</span
+              >
+              <span
+                class="text-base md:text-lg font-headline text-lustrous-red font-bold whitespace-nowrap"
+                >5000 ₽</span
+              >
+            </div>
+            <div
+              class="flex justify-between items-center py-4 md:py-5 border-b border-copper-accent/20 hover:bg-surface-container-highest transition-colors px-4 rounded-lg gap-4"
+            >
+              <span
+                class="text-base md:text-lg font-body text-charcoal font-medium"
+                >СПА-педикюр</span
+              >
+              <span
+                class="text-base md:text-lg font-headline text-lustrous-red font-bold whitespace-nowrap"
+                >6500 ₽</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CONTACTS SECTION ===== -->
+      <section
+        class="py-section-mobile md:py-section-desktop px-margin-mobile md:px-margin-desktop bg-soft-ivory scroll-mt-20 md:scroll-mt-24"
+        id="contacts"
+      >
+        <div
+          class="max-w-7xl mx-auto flex flex-col gap-10 md:gap-12 fade-in-section"
+        >
+          <div class="text-center max-w-2xl mx-auto">
+            <span
+              class="text-copper-accent font-label-caps text-label-caps uppercase tracking-widest"
+              >Контакты</span
+            >
+            <h2
+              class="text-2xl md:text-4xl font-headline font-bold text-charcoal mt-3 md:mt-4"
+            >
+              Свяжитесь с нами
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
+            <!-- Contact Info -->
+            <div class="flex flex-col gap-6 md:gap-8 justify-center">
+              <div class="flex gap-4 items-start">
+                <span class="material-symbols-outlined text-lustrous-red mt-1"
+                  >location_on</span
+                >
+                <div>
+                  <h4
+                    class="font-headline text-xl md:text-2xl font-bold text-charcoal mb-1 md:mb-2"
+                  >
+                    Адрес
+                  </h4>
+                  <p
+                    class="text-base md:text-lg font-body text-on-surface-variant"
+                  >
+                    г. Тольятти, б-р Туполева, 12А<br />
+                    (Вояж, торгово-деловой комплекс)
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start">
+                <span class="material-symbols-outlined text-lustrous-red mt-1"
+                  >schedule</span
+                >
+                <div>
+                  <h4
+                    class="font-headline text-xl md:text-2xl font-bold text-charcoal mb-1 md:mb-2"
+                  >
+                    Часы работы
+                  </h4>
+                  <p
+                    class="text-base md:text-lg font-body text-on-surface-variant"
+                  >
+                    Пн–Пт: 9:00 – 20:00<br />Сб: 10:00 – 18:00<br />Вс: выходной
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start">
+                <span class="material-symbols-outlined text-lustrous-red mt-1"
+                  >call</span
+                >
+                <div>
+                  <h4
+                    class="font-headline text-xl md:text-2xl font-bold text-charcoal mb-1 md:mb-2"
+                  >
+                    Телефон
+                  </h4>
+                  <p
+                    class="text-base md:text-lg font-body text-on-surface-variant"
+                  >
+                    +7 (555) 123-45-67
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start">
+                <span class="material-symbols-outlined text-lustrous-red mt-1"
+                  >mail</span
+                >
+                <div>
+                  <h4
+                    class="font-headline text-xl md:text-2xl font-bold text-charcoal mb-1 md:mb-2"
+                  >
+                    Email
+                  </h4>
+                  <p
+                    class="text-base md:text-lg font-body text-on-surface-variant"
+                  >
+                    hello@beautynails.ru
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Map -->
+            <div
+              class="rounded-xl overflow-hidden aspect-video md:aspect-square bg-surface-container-high border border-copper-accent/20 relative"
+            >
+              <iframe
+                src="https://www.openstreetmap.org/export/embed.html?bbox=49.23119544982911%2C53.49907488559376%2C49.37453269958496%2C53.54448963577692&amp;layer=mapnik&amp;marker=53.5217883464866%2C49.30286407470703"
+                class="absolute inset-0 w-full h-full"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer
+      class="bg-charcoal border-t border-copper-accent/20 py-10 md:py-12 px-margin-mobile md:px-margin-desktop"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left"
+      >
+        <div
+          class="text-2xl md:text-3xl font-headline font-bold text-soft-ivory"
+        >
+          Beauty Nails
+        </div>
+        <div class="flex gap-6 items-center">
+          <a
+            class="text-soft-ivory/70 hover:text-soft-ivory hover:scale-105 transition-all duration-300 font-label-caps text-label-caps uppercase"
+            href="#"
+            target="_blank"
+            >Telegram</a
+          >
+          <a
+            class="text-soft-ivory/70 hover:text-soft-ivory hover:scale-105 transition-all duration-300 font-label-caps text-label-caps uppercase"
+            href="mailto:hello@beautynails.ru"
+            >Email</a
+          >
+          <a
+            class="text-soft-ivory/70 hover:text-soft-ivory hover:scale-105 transition-all duration-300 font-label-caps text-label-caps uppercase"
+            href="https://vk.ru/"
+            target="_blank"
+            >ВКонтакте</a
+          >
+        </div>
+        <div class="text-sm md:text-lg font-body text-soft-ivory/60">
+          © 2024–2026 Beauty Nails. Все права защищены.
+        </div>
+      </div>
+    </footer>
+
+    <!-- ========== BACK TO TOP BUTTON ========== -->
+    <button
+      class="fixed bottom-6 right-6 md:bottom-8 md:right-8 bg-lustrous-red text-on-primary w-12 h-12 flex items-center justify-center shadow-xl opacity-0 pointer-events-none transition-all duration-300 hover:bg-primary hover:scale-105 z-40 rounded-lg"
+      id="back-to-top"
+    >
+      <span class="material-symbols-outlined">arrow_upward</span>
+    </button>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -50px 0px' },
+        );
+
+        document.querySelectorAll('.fade-in-section').forEach((el) => {
+          observer.observe(el);
+        });
+
+        // Initial trigger for hero section
+        setTimeout(() => {
+          document.querySelectorAll('.fade-in-section').forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+              el.classList.add('is-visible');
+            }
+          });
+        }, 100);
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 300) {
+            backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            backToTopBtn.classList.add('opacity-100');
+          } else {
+            backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            backToTopBtn.classList.remove('opacity-100');
+          }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+          mobileMenu.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+
+          mobileMenu.style.opacity = '0';
+          mobileMenu.style.transform = 'scale(0.95)';
+          requestAnimationFrame(() => {
+            mobileMenu.style.transition =
+              'opacity 0.3s ease, transform 0.3s ease';
+            mobileMenu.style.opacity = '1';
+            mobileMenu.style.transform = 'scale(1)';
+          });
+        }
+
+        function closeMobileMenu() {
+          mobileMenu.style.opacity = '0';
+          mobileMenu.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = '';
+            mobileMenu.style.transition = '';
+            mobileMenu.style.opacity = '';
+            mobileMenu.style.transform = '';
+          }, 300);
+        }
+
+        if (mobileMenuBtn && mobileMenu && closeMobileMenuBtn) {
+          mobileMenuBtn.addEventListener('click', openMobileMenu);
+          closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+
+          mobileNavLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+              if (!mobileMenu.classList.contains('hidden')) {
+                closeMobileMenu();
+              }
+            });
+          });
+
+          mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) {
+              closeMobileMenu();
+            }
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (
+              e.key === 'Escape' &&
+              !mobileMenu.classList.contains('hidden')
+            ) {
+              closeMobileMenu();
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
